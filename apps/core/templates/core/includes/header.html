@@ -1,0 +1,24 @@
+<header style="background: #111; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #555;">
+    <nav>
+        <ul style="list-style: none; display: flex; gap: 20px; margin: 0; padding: 0;">
+            <li><a style="color: #ddd; text-decoration: none;" href="{% url 'welcome' %}">Головна</a></li>
+            {% if user.is_authenticated %}
+                <li><a style="color: #ddd; text-decoration: none;" href="{% url 'news_page' %}">Новини розробки</a></li>
+                <li><a style="color: #ddd; text-decoration: none;" href="{% url 'posts_page' %}">Обговорення</a></li>
+                <li><a style="color: #ddd; text-decoration: none;" href="{% url 'metrics_page' %}">Рекорди</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    <div style="color: white; display: flex; gap: 15px; align-items: center;">
+        {% if user.is_authenticated %}
+            <span style="color: #888;">Гравець: {{ user.username }}</span>
+            <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+                {% csrf_token %}
+                <button type="submit" style="background: #550000; color: white; border: 1px solid #ff0000; padding: 5px 10px; cursor: pointer;">Вийти</button>
+            </form>
+        {% else %}
+            <a style="color: #ddd; text-decoration: none;" href="{% url 'login' %}">Увійти</a>
+            <a style="background: #333; color: white; text-decoration: none; padding: 5px 10px; border: 1px solid #777;" href="{% url 'register' %}">Реєстрація</a>
+        {% endif %}
+    </div>
+</header>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %} Метрики {% endblock title %}
+{% block main %}
+    <h2>Додати результат гравця</h2>
+    <form action="{% url 'metrics_page' %}" method="post">
+        {% csrf_token %}
+        <input type="text" name="player_name" placeholder="Ім'я гравця" required>
+        <input type="number" name="score" placeholder="Кількість балів" required>
+        <input type="number" name="matches_played" placeholder="Зіграно матчів" required>
+        <button type="submit">Записати</button>
+    </form>
+    <hr>
+    <h2>Таблиця лідерів (за балами)</h2>
+    <ul>
+        {% for metric in metrics_list %}
+            <li>Гравець: <b>{{ metric.player_name }}</b> | Бали: {{ metric.score }} | Матчі: {{ metric.matches_played }}</li>
+        {% empty %}
+            <li>Даних ще немає.</li>
+        {% endfor %}
+    </ul>
+{% endblock main %}

@@ -1,0 +1,15 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Game Site{% endblock title %}</title>
+</head>
+<body style="font-family: sans-serif; margin: 0;">
+    {% include 'core/includes/header.html' %}
+
+    <div style="padding: 20px;">
+        {% block main %}{% endblock main %}
+    </div>
+</body>
+</html>

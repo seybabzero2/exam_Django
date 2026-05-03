@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %} Реєстрація | ZHEST {% endblock title %}
+{% block main %}
+    <h2>Приєднатися до тестування</h2>
+    <p>Створіть акаунт, щоб ділитися відгуками про ZHEST, записувати свої метрики виживання та слідкувати за оновленнями.</p>
+    <form method="post" action="{% url 'register' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Зареєструватися</button>
+    </form>
+    <p>Вже є доступ? <a href="{% url 'login' %}">Увійти до терміналу</a></p>
+{% endblock main %}

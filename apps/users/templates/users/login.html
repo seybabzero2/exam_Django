@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %} Вхід | ZHEST {% endblock title %}
+{% block main %}
+    <h2>Вхід до бази даних</h2>
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Авторизуватися</button>
+    </form>
+    <p>Немає акаунту? <a href="{% url 'register' %}">Отримати доступ</a></p>
+{% endblock main %}
